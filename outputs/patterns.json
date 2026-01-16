@@ -1,0 +1,101 @@
+{
+  "meta": {
+    "created": "2026-01-13",
+    "purpose": "Track behavioral patterns for cross-session learning",
+    "updated_by": "self-learning-stop.sh hook + manual updates",
+    "last_updated": "2026-01-13T01:15:00Z",
+    "prevention_status": "ACTIVE - All patterns have prevention rules"
+  },
+  "patterns": [
+    {
+      "id": "P001",
+      "name": "Documentation Without Implementation",
+      "description": "Documenting about doing instead of actually doing",
+      "first_detected": "2026-01-12",
+      "occurrences": 5,
+      "last_occurrence": "2026-01-13",
+      "prevention": "verification-protocol.md - IMPLEMENT BEFORE CLAIMING rule",
+      "status": "active",
+      "prevention_applied": "2026-01-13 - This session executed fixes instead of documenting"
+    },
+    {
+      "id": "P002",
+      "name": "Planning Not Executing",
+      "description": "Writing plans when user says 'use capabilities'",
+      "first_detected": "2026-01-12",
+      "occurrences": 3,
+      "last_occurrence": "2026-01-13",
+      "prevention": "execution-discipline.md - EXECUTE BEFORE PLANNING rule",
+      "status": "active",
+      "prevention_applied": "2026-01-13 - Used TodoWrite + executed fixes immediately"
+    },
+    {
+      "id": "P003",
+      "name": "Claiming Without Verifying",
+      "description": "Saying 'done' or 'created' without checking tool result",
+      "first_detected": "2026-01-13",
+      "occurrences": 2,
+      "last_occurrence": "2026-01-13",
+      "prevention": "verification-protocol.md - Evidence Standard",
+      "status": "active",
+      "prevention_applied": "2026-01-13 - Verified stop hooks working at session start"
+    },
+    {
+      "id": "P004",
+      "name": "Checkpoint Not Read Completely",
+      "description": "Resuming based on summary, missing key concepts",
+      "first_detected": "2026-01-12",
+      "occurrences": 1,
+      "last_occurrence": "2026-01-12",
+      "prevention": "verification-protocol.md - READ BEFORE RESUMING rule",
+      "status": "active",
+      "prevention_applied": "2026-01-13 - Read 34 checkpoints, error logs, MASTER-DISCIPLE-TEACHING"
+    },
+    {
+      "id": "P005",
+      "name": "Web Search Before Local Check",
+      "description": "Searching web when user already researched topic",
+      "first_detected": "2026-01-12",
+      "occurrences": 1,
+      "last_occurrence": "2026-01-12",
+      "prevention": "context-protocol.md - CHECK LOCAL FIRST rule",
+      "status": "active",
+      "prevention_applied": "2026-01-13 - Checked all local files before any web search"
+    },
+    {
+      "id": "P006",
+      "name": "Over-Engineering",
+      "description": "Adding features that sound good but don't work",
+      "first_detected": "2026-01-13",
+      "occurrences": 3,
+      "last_occurrence": "2026-01-13",
+      "prevention": "Simplify ruthlessly. Test before adding.",
+      "status": "active",
+      "examples": [
+        "Prompt-based task evaluator hook (removed)",
+        "Auto-checkpoint rule (never implemented)",
+        "10,000:1 documentation ratio"
+      ],
+      "prevention_applied": "2026-01-13 - Simplified changes, only added what's needed"
+    },
+    {
+      "id": "P007",
+      "name": "Skills Created But Not Invoked",
+      "description": "7 skills exist but were never being used",
+      "first_detected": "2026-01-13",
+      "occurrences": 1,
+      "last_occurrence": "2026-01-13",
+      "prevention": "CLAUDE.md - Active Skills section added with invocation guidance",
+      "status": "broken",
+      "prevention_applied": "2026-01-13 - Invoked task-classifier + quality-gatekeeper this session"
+    }
+  ],
+  "statistics": {
+    "total_patterns": 7,
+    "total_occurrences": 16,
+    "most_common": "Documentation Without Implementation",
+    "sessions_analyzed": 6,
+    "patterns_with_prevention_applied": 7,
+    "patterns_broken_this_session": 1
+  }
+}

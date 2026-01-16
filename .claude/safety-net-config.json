@@ -1,0 +1,31 @@
+{
+  "customRules": [
+    {
+      "name": "protect-curriculum-files",
+      "pattern": "rm.*knowledge/arabic",
+      "severity": "critical",
+      "message": "❌ BLOCKED: Cannot delete curriculum files in knowledge/arabic/. Use git to manage deletions."
+    },
+    {
+      "name": "protect-outputs",
+      "pattern": "rm.*outputs/",
+      "severity": "critical",
+      "message": "❌ BLOCKED: Cannot delete outputs directory. Archive old outputs instead."
+    },
+    {
+      "name": "force-push-protection",
+      "pattern": "git push.*--force",
+      "severity": "critical",
+      "message": "❌ BLOCKED: Force push disabled. Use --force-with-lease if absolutely necessary."
+    },
+    {
+      "name": "hard-reset-warning",
+      "pattern": "git reset --hard",
+      "severity": "warning",
+      "message": "⚠️  WARNING: Hard reset will lose uncommitted work. Use 'git stash' instead?"
+    }
+  ],
+  "mode": "strict",
+  "auditLog": true,
+  "logPath": ".claude/safety-net-audit.log"
+}
